@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Checkout | TasteTango</title>
+  <meta name="description" content="Review your order and check out securely with TasteTango.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+    .co-hero { padding: 56px 0 50px; }
+    .co-hero h1 { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+    .co-hero h1 i { font-size: .7em; color: #ffb193; }
+    .co-progress { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.65); }
+    .co-progress span { display: inline-flex; align-items: center; gap: 8px; }
+    .co-progress .on { color: #fff; }
+    .co-progress i { color: #6ee7a0; }
+    #pay-extra-upi, #pay-extra-card { margin-top: 16px; }
+    .pay-note { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: var(--bg-soft); font-size: 14px; color: var(--muted); }
+    .pay-note i { color: var(--brand); font-size: 18px; }
+    .nocontact-disabled { opacity: .55; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="inde.html" class="brand" aria-label="TasteTango home"><img src="logo.jpg" alt="TasteTango — Savor the Flavor" width="103" height="54"></a>
+      <nav class="main-nav" id="mainNav" aria-label="Primary">
+        <a href="inde.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+        <a href="have.html" class="btn btn-primary nav-cta-mobile"><i class="bi bi-bag-check" aria-hidden="true"></i> Order Now</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="checkout.html" class="cart-link" data-cart-link aria-label="Cart" aria-current="page"><i class="bi bi-bag" aria-hidden="true"></i><span class="cart-count" data-cart-count hidden>0</span></a>
+        <a href="have.html" class="btn btn-primary btn-order">Order Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <button class="nav-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero co-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="inde.html">Home</a><span class="sep">/</span><a href="have.html">Order</a><span class="sep">/</span><span aria-current="page">Checkout</span></nav>
+        <h1 class="display"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i> Secure Checkout</h1>
+        <div class="co-progress" aria-label="Checkout progress">
+          <span class="on"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Cart</span>
+          <span class="on" data-progress="details"><i class="bi bi-circle" aria-hidden="true"></i> Details &amp; address</span>
+          <span data-progress="payment"><i class="bi bi-circle" aria-hidden="true"></i> Payment</span>
+          <span data-progress="done"><i class="bi bi-circle" aria-hidden="true"></i> Order placed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Empty cart ============ -->
+    <section class="section" id="checkoutEmpty" hidden>
+      <div class="container">
+        <div class="empty" style="max-width:640px;margin:0 auto">
+          <i class="bi bi-bag-x" aria-hidden="true"></i>
+          <h2 class="h3 mt-2">Your cart is empty</h2>
+          <p class="muted">Looks like you haven't added anything yet. Explore restaurants in your city and pick something delicious.</p>
+          <a href="have.html" class="btn btn-primary btn-lg">Browse Restaurants <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Checkout ============ -->
+    <section class="section-sm bg-soft" id="checkoutApp" hidden>
+      <div class="container checkout">
+        <form id="checkoutForm" class="co-steps" novalidate>
+          <!-- Step 1 -->
+          <div class="co-step">
+            <div class="co-step-head">
+              <span class="co-step-num" aria-hidden="true"><i class="bi bi-person"></i></span>
+              <div><h2>Contact details</h2><p>We'll use these to update you about your order.</p></div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="coName">Full name</label>
+                <input class="input" id="coName" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Your name">
+                <p class="error">Please enter your name.</p>
+              </div>
+              <div class="field">
+                <label for="coPhone">Mobile number</label>
+                <input class="input" id="coPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[6-9][0-9]{9}" maxlength="16" placeholder="10-digit mobile number">
+                <p class="error">Enter a valid 10-digit Indian mobile number.</p>
+              </div>
+              <div class="field full">
+                <label for="coEmail">Email <span class="opt">(optional — for your receipt)</span></label>
+                <input class="input" id="coEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+                <p class="error">Please enter a valid email address.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="co-step">
+            <div class="co-step-head">
+              <span class="co-step-num" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
+              <div><h2>Delivery address</h2><p>Where should we deliver your food?</p></div>
+            </div>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="coAddress">House / flat no., building, street</label>
+                <input class="input" id="coAddress" name="address" type="text" autocomplete="street-address" required minlength="6" placeholder="e.g. Flat 402, Lotus Residency, 5th Cross">
+                <p class="error">Please enter your full address.</p>
+              </div>
+              <div class="field">
+                <label for="coArea">Area / locality</label>
+                <input class="input" id="coArea" name="area" type="text" required minlength="2" placeholder="e.g. Indiranagar">
+                <p class="error">Please enter your area or locality.</p>
+              </div>
+              <div class="field">
+                <label for="coCity">City</label>
+                <input class="input" id="coCity" name="city" type="text" readonly aria-describedby="coCityHint">
+                <p class="hint" id="coCityHint">Restaurants deliver within their own city.</p>
+              </div>
+              <div class="field">
+                <label for="coPin">Pincode</label>
+                <input class="input" id="coPin" name="pincode" type="text" inputmode="numeric" autocomplete="postal-code" required pattern="[1-9][0-9]{5}" maxlength="6" placeholder="6-digit pincode">
+                <p class="error">Enter a valid 6-digit pincode.</p>
+              </div>
+              <div class="field">
+                <label for="coLandmark">Landmark <span class="opt">(optional)</span></label>
+                <input class="input" id="coLandmark" name="landmark" type="text" placeholder="e.g. Near City Mall">
+              </div>
+              <div class="field full">
+                <span class="label" style="display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px" id="addrTypeLbl">Save address as</span>
+                <div class="chip-row" role="radiogroup" aria-labelledby="addrTypeLbl">
+                  <label class="chip"><input type="radio" name="addrType" value="Home" checked><span><i class="bi bi-house" aria-hidden="true"></i> Home</span></label>
+                  <label class="chip"><input type="radio" name="addrType" value="Work"><span><i class="bi bi-briefcase" aria-hidden="true"></i> Work</span></label>
+                  <label class="chip"><input type="radio" name="addrType" value="Other"><span><i class="bi bi-pin-map" aria-hidden="true"></i> Other</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="co-step">
+            <div class="co-step-head">
+              <span class="co-step-num" aria-hidden="true"><i class="bi bi-wallet2"></i></span>
+              <div><h2>Payment method</h2><p>Choose how you'd like to pay.</p></div>
+            </div>
+            <div class="field">
+              <div class="choice-grid" role="radiogroup" aria-label="Payment method">
+                <label class="choice"><input type="radio" name="payment" value="upi" required checked><span class="choice-box"><i class="bi bi-phone" aria-hidden="true"></i><strong>UPI</strong><small>GPay, PhonePe, Paytm &amp; more</small></span></label>
+                <label class="choice"><input type="radio" name="payment" value="card" required><span class="choice-box"><i class="bi bi-credit-card-2-front" aria-hidden="true"></i><strong>Credit / Debit card</strong><small>Visa, Mastercard, RuPay</small></span></label>
+                <label class="choice"><input type="radio" name="payment" value="cod" required><span class="choice-box"><i class="bi bi-cash-coin" aria-hidden="true"></i><strong>Cash on delivery</strong><small>Pay when your food arrives</small></span></label>
+              </div>
+              <p class="error">Please choose a payment method.</p>
+            </div>
+            <div id="pay-extra-upi" class="field">
+              <label for="coUpi">UPI ID</label>
+              <input class="input" id="coUpi" name="upi" type="text" autocomplete="off" required pattern="[A-Za-z0-9._\-]{2,256}@[A-Za-z]{2,64}" placeholder="yourname@bank">
+              <p class="error">Enter a valid UPI ID, e.g. yourname@okbank.</p>
+            </div>
+            <div id="pay-extra-card" hidden>
+              <p class="pay-note"><i class="bi bi-lock-fill" aria-hidden="true"></i><span>After you place the order you'll be taken to our secure payment partner to enter your card details. We never store your card information.</span></p>
+            </div>
+          </div>
+        </form>
+
+        <!-- ============ Summary ============ -->
+        <aside class="co-summary" aria-label="Order summary">
+          <div class="co-rest" id="coRest"></div>
+          <div class="co-items" id="coItems"></div>
+          <div class="co-extras">
+            <div class="field">
+              <label for="coNote" class="sr-only">Suggestions for the restaurant</label>
+              <textarea class="textarea" id="coNote" name="note" form="checkoutForm" maxlength="240" placeholder="Any suggestions? We'll pass them on to the restaurant…"></textarea>
+            </div>
+            <label class="checkbox" id="noContactWrap">
+              <input type="checkbox" id="coNoContact" name="noContact" form="checkoutForm">
+              <span><strong>Opt in for no-contact delivery</strong><small>Our partner will safely leave the order at your door. <span data-nocontact-note>(Not available for cash on delivery.)</span></small></span>
+            </label>
+            <div>
+              <span style="display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px" id="tipLbl">Tip your delivery partner</span>
+              <div class="tip-row" role="radiogroup" aria-labelledby="tipLbl">
+                <label class="chip"><input type="radio" name="tip" value="0" form="checkoutForm" checked><span>No tip</span></label>
+                <label class="chip"><input type="radio" name="tip" value="20" form="checkoutForm"><span>₹20</span></label>
+                <label class="chip"><input type="radio" name="tip" value="30" form="checkoutForm"><span>₹30</span></label>
+                <label class="chip"><input type="radio" name="tip" value="50" form="checkoutForm"><span>₹50</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="bill" id="coBill" aria-live="polite"></div>
+          <p class="free-hint" id="coFreeHint"></p>
+          <div class="co-pay">
+            <button class="btn btn-primary btn-lg btn-block" type="submit" form="checkoutForm" id="placeOrder"><i class="bi bi-lock-fill" aria-hidden="true"></i> <span id="placeOrderLabel">Place Order</span></button>
+            <p class="co-note"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Secure checkout. This is a demo store — no real payment is processed.</span></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ Success ============ -->
+    <section class="section bg-soft" id="checkoutSuccess" hidden>
+      <div class="container">
+        <div class="card success-card" tabindex="-1" id="successCard">
+          <div class="success-icon"><i class="bi bi-check-lg" aria-hidden="true"></i></div>
+          <h2 class="h2 display">Order placed successfully!</h2>
+          <p class="lead" style="margin:0 auto">Thank you, <strong data-s-name></strong>. <span data-s-rest></span> is preparing your food.</p>
+          <div class="order-meta">
+            <div><small>Order ID</small><strong data-s-id></strong></div>
+            <div><small>Arriving by</small><strong data-s-eta></strong></div>
+            <div><small>Amount</small><strong data-s-total></strong></div>
+          </div>
+          <div class="order-track" aria-label="Order status">
+            <div class="track-step done"><div class="dot"></div>Order placed</div>
+            <div class="track-step now"><div class="dot"></div>Preparing</div>
+            <div class="track-step"><div class="dot"></div>On the way</div>
+            <div class="track-step"><div class="dot"></div>Delivered</div>
+          </div>
+          <p class="muted" data-s-pay></p>
+          <p class="muted" data-s-address></p>
+          <div class="flex gap-1 wrap mt-3" style="justify-content:center">
+            <a href="have.html" class="btn btn-primary btn-lg">Order Something Else <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a href="inde.html" class="btn btn-outline btn-lg">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-about">
+        <img src="logo.jpg" alt="TasteTango" class="footer-logo" width="122" height="64" loading="lazy">
+        <p>TasteTango connects India's finest kitchens with your doorstep — curated restaurants, transparent pricing and reliably fast delivery.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+          <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html?topic=partnership">Partner With Us</a></li>
+          <li><a href="contact.html?topic=careers">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Order</h4>
+        <ul>
+          <li><a href="have.html">Order Food</a></li>
+          <li><a href="restaurants.html?city=bengaluru">Bengaluru</a></li>
+          <li><a href="restaurants.html?city=chennai">Chennai</a></li>
+          <li><a href="restaurants.html?city=mumbai">Mumbai</a></li>
+          <li><a href="have.html#cities">All Cities</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <ul class="footer-contact">
+          <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Headquartered in Bengaluru, Karnataka, India</span></li>
+          <li><i class="bi bi-envelope" aria-hidden="true"></i><a href="mailto:hello@tastetango.com">hello@tastetango.com</a></li>
+          <li><i class="bi bi-clock" aria-hidden="true"></i><span>Support: 8 AM – 11 PM, all days</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; <span data-year>2026</span> TasteTango. All rights reserved.</p>
+        <p>Savor the Flavor · Made in India</p>
+      </div>
+    </div>
+  </footer>
+  <button class="to-top" type="button" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>

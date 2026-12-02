@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Food Online | TasteTango</title>
+  <meta name="description" content="Order food online from the best restaurants in Bengaluru, Chennai, Agra, Mumbai, Kolkata, Pune, Vellore and Salem.">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+    .order-hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
+    .quick-card { background: #fff; color: var(--text); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-lg); }
+    .quick-card h2 { font-size: 1.35rem; margin-bottom: 6px; }
+    .quick-card p { color: var(--muted); font-size: 14.5px; }
+    .quick-card .select { width: 100%; height: 54px; border-radius: 14px; font-size: 15px; }
+    .quick-card .btn { margin-top: 14px; }
+    .quick-card .craving-note { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+    .offer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .offer { position: relative; display: block; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .3s var(--ease), box-shadow .3s var(--ease), outline-color .2s; outline: 3px solid transparent; outline-offset: 3px; }
+    .offer:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .offer img { width: 100%; aspect-ratio: 850 / 504; object-fit: cover; }
+    .offer.is-active { outline-color: var(--brand); }
+    .offer .offer-flag { position: absolute; top: 12px; right: 12px; padding: 5px 12px; border-radius: var(--radius-pill); background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: 0; transform: translateY(-6px); transition: opacity .25s, transform .25s; }
+    .offer.is-active .offer-flag { opacity: 1; transform: none; }
+    .dish.is-active .dish-img { outline: 3px solid var(--brand); outline-offset: 4px; }
+    .dish.is-active { color: var(--brand); }
+    .craving-bar { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin: -24px auto 28px; }
+    .craving-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 10px 8px 16px; border-radius: var(--radius-pill); background: var(--brand-50); color: var(--brand-700); font-weight: 600; font-size: 14px; border: 1px solid var(--brand-100); }
+    .craving-pill button { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--brand-700); }
+    @media (max-width: 1100px) { .offer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) { .order-hero-grid { grid-template-columns: 1fr; gap: 32px; } }
+    @media (max-width: 640px) { .offer-grid { grid-template-columns: 1fr; } .quick-card { padding: 22px; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="inde.html" class="brand" aria-label="TasteTango home"><img src="logo.jpg" alt="TasteTango — Savor the Flavor" width="103" height="54"></a>
+      <nav class="main-nav" id="mainNav" aria-label="Primary">
+        <a href="inde.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+        <a href="have.html" class="btn btn-primary nav-cta-mobile" aria-current="page"><i class="bi bi-bag-check" aria-hidden="true"></i> Order Now</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="checkout.html" class="cart-link" data-cart-link aria-label="Cart"><i class="bi bi-bag" aria-hidden="true"></i><span class="cart-count" data-cart-count hidden>0</span></a>
+        <a href="have.html" class="btn btn-primary btn-order" aria-current="page">Order Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <button class="nav-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Page hero + one-step city picker ============ -->
+    <section class="page-hero">
+      <div class="bg" style="background-image:url('food.jpeg')" aria-hidden="true"></div>
+      <div class="container order-hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="inde.html">Home</a><span class="sep">/</span><span aria-current="page">Order</span></nav>
+          <span class="eyebrow">Order online</span>
+          <h1 class="display">What would you like to eat today?</h1>
+          <p class="lead">Choose a meal, pick your city and order from the best restaurants around you — all from this one page.</p>
+          <div class="meal-tabs" role="tablist" aria-label="Meal time">
+            <button class="meal-tab" type="button" role="tab" data-meal="breakfast" aria-selected="false"><i class="bi bi-sunrise" aria-hidden="true"></i> Breakfast</button>
+            <button class="meal-tab" type="button" role="tab" data-meal="lunch" aria-selected="false"><i class="bi bi-sun" aria-hidden="true"></i> Lunch</button>
+            <button class="meal-tab" type="button" role="tab" data-meal="dinner" aria-selected="false"><i class="bi bi-moon-stars" aria-hidden="true"></i> Dinner</button>
+            <button class="meal-tab" type="button" role="tab" data-meal="specials" aria-selected="false"><i class="bi bi-stars" aria-hidden="true"></i> Chef's Specials</button>
+          </div>
+        </div>
+        <form class="quick-card" id="quickCity" novalidate>
+          <h2>Order in one step</h2>
+          <p>Select your city and we'll take you straight to its restaurants.</p>
+          <label for="quickCitySelect" class="sr-only">Select your city</label>
+          <select id="quickCitySelect" class="select" required>
+            <option value="">Select your city…</option>
+          </select>
+          <button class="btn btn-primary btn-lg btn-block" type="submit"><i class="bi bi-search" aria-hidden="true"></i> Find Restaurants</button>
+          <p class="craving-note mb-0" data-quick-note>Free delivery on orders above ₹499.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ Offers ============ -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-head left">
+            <span class="eyebrow">Today's offers</span>
+            <h2 class="h2 display" data-meal-heading>Deals picked for you</h2>
+          </div>
+          <a href="#cities" class="link-arrow">Choose your city <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+        </div>
+        <div class="offer-grid">
+          <a class="offer reveal" href="#cities" data-offer="breakfast"><span class="offer-flag">Breakfast pick</span><img src="ab2%20%281%29.png" alt="Maida-free breakfast — same taste, better ingredients" loading="lazy" width="850" height="504"></a>
+          <a class="offer reveal d1" href="#cities" data-offer="lunch"><span class="offer-flag">Lunch pick</span><img src="ab2%20%283%29.png" alt="Full menu at ₹99 from FreshMenu" loading="lazy" width="850" height="504"></a>
+          <a class="offer reveal d2" href="#cities" data-offer="dinner"><span class="offer-flag">Dinner pick</span><img src="ab2%20%282%29.png" alt="Up to 40% off on McDonald's" loading="lazy" width="850" height="504"></a>
+          <a class="offer reveal d3" href="#cities" data-offer="specials"><span class="offer-flag">Chef's pick</span><img src="ab2%20%284%29.png" alt="50% off and free delivery on your first order" loading="lazy" width="850" height="504"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ What's on your mind ============ -->
+    <section class="section-sm bg-soft">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-head left">
+            <span class="eyebrow">What's on your mind?</span>
+            <h2 class="h2 display">Inspiration for your first order</h2>
+            <p class="lead mb-0">Tap a dish, then pick your city — we'll show you where to get it.</p>
+          </div>
+          <div class="strip-nav">
+            <button class="strip-btn" type="button" data-strip-prev data-target="#dishStrip" aria-label="Scroll dishes left"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+            <button class="strip-btn" type="button" data-strip-next data-target="#dishStrip" aria-label="Scroll dishes right"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="dish-strip" id="dishStrip">
+          <button class="dish" type="button" data-craving="Biryani"><span class="dish-img"><img src="have%20%282%29.jpeg" alt="" loading="lazy"></span>Biryani</button>
+          <button class="dish" type="button" data-craving="North Indian" data-label="Chole Bhature"><span class="dish-img"><img src="have%20%281%29.jpeg" alt="" loading="lazy"></span>Chole Bhature</button>
+          <button class="dish" type="button" data-craving="Kebab"><span class="dish-img"><img src="have%20%283%29.jpeg" alt="" loading="lazy"></span>Kebabs</button>
+          <button class="dish" type="button" data-craving="Roll" data-label="Rolls"><span class="dish-img"><img src="have%20%2810%29.jpeg" alt="" loading="lazy"></span>Rolls</button>
+          <button class="dish" type="button" data-craving="Asian" data-label="Momos"><span class="dish-img"><img src="have%20%285%29.jpeg" alt="" loading="lazy"></span>Momos</button>
+          <button class="dish" type="button" data-craving="Noodles"><span class="dish-img"><img src="have%20%289%29.jpeg" alt="" loading="lazy"></span>Noodles</button>
+          <button class="dish" type="button" data-craving="Burger" data-label="Sandwich &amp; Burgers"><span class="dish-img"><img src="have%20%288%29.jpeg" alt="" loading="lazy"></span>Sandwich</button>
+          <button class="dish" type="button" data-craving="Cake" data-label="Cakes"><span class="dish-img"><img src="have%20%287%29.jpeg" alt="" loading="lazy"></span>Cakes</button>
+          <button class="dish" type="button" data-craving="Coffee" data-label="Shakes &amp; Coffee"><span class="dish-img"><img src="have%20%284%29.jpeg" alt="" loading="lazy"></span>Shakes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Cities accordion ============ -->
+    <section class="section" id="cities">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow center">Popular locations in India</span>
+          <h2 class="h2 display">Choose your city</h2>
+          <p class="lead">From swanky upscale restaurants to the cosiest hidden gems serving incredible food — tap a city to see what's cooking, then hit <strong>Click to Order</strong>.</p>
+        </div>
+        <div class="craving-bar" data-craving-bar hidden>
+          <span class="craving-pill">Showing places for: <strong data-craving-label></strong>
+            <button type="button" data-craving-clear aria-label="Clear dish filter"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          </span>
+        </div>
+        <div class="city-acc" id="cityAccordion" data-accordion>
+          <noscript>
+            <ul>
+              <li><a href="restaurants.html?city=bengaluru">Bengaluru Restaurants</a></li>
+              <li><a href="restaurants.html?city=agra">Agra Restaurants</a></li>
+              <li><a href="restaurants.html?city=chennai">Chennai Restaurants</a></li>
+              <li><a href="restaurants.html?city=kolkata">Kolkata Restaurants</a></li>
+              <li><a href="restaurants.html?city=mumbai">Mumbai Restaurants</a></li>
+              <li><a href="restaurants.html?city=pune">Pune Restaurants</a></li>
+              <li><a href="restaurants.html?city=vellore">Vellore Restaurants</a></li>
+              <li><a href="restaurants.html?city=salem">Salem Restaurants</a></li>
+            </ul>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Don't see your city yet?</h2>
+            <p>We're expanding fast. Tell us where you are and we'll let you know the moment TasteTango arrives.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="contact.html?topic=general" class="btn btn-primary btn-lg">Request Your City <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="footer-news">
+      <div class="container">
+        <div>
+          <h3>Get the best of TasteTango</h3>
+          <p>Exclusive offers, new restaurant launches and chef specials — straight to your inbox.</p>
+        </div>
+        <form class="news-form" data-newsletter novalidate>
+          <label for="newsEmail" class="sr-only">Email address</label>
+          <input id="newsEmail" type="email" placeholder="Enter your email" required autocomplete="email">
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-main">
+      <div class="footer-about">
+        <img src="logo.jpg" alt="TasteTango" class="footer-logo" width="122" height="64" loading="lazy">
+        <p>TasteTango connects India's finest kitchens with your doorstep — curated restaurants, transparent pricing and reliably fast delivery.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+          <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html?topic=partnership">Partner With Us</a></li>
+          <li><a href="contact.html?topic=careers">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Order</h4>
+        <ul>
+          <li><a href="have.html">Order Food</a></li>
+          <li><a href="restaurants.html?city=bengaluru">Bengaluru</a></li>
+          <li><a href="restaurants.html?city=chennai">Chennai</a></li>
+          <li><a href="restaurants.html?city=mumbai">Mumbai</a></li>
+          <li><a href="have.html#cities">All Cities</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <ul class="footer-contact">
+          <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Headquartered in Bengaluru, Karnataka, India</span></li>
+          <li><i class="bi bi-envelope" aria-hidden="true"></i><a href="mailto:hello@tastetango.com">hello@tastetango.com</a></li>
+          <li><i class="bi bi-clock" aria-hidden="true"></i><span>Support: 8 AM – 11 PM, all days</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; <span data-year>2026</span> TasteTango. All rights reserved.</p>
+        <p>Savor the Flavor · Made in India</p>
+      </div>
+    </div>
+  </footer>
+  <button class="to-top" type="button" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/order.js"></script>
+</body>
+</html>

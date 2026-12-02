@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TasteTango — Premium Food Delivery | Savor the Flavor</title>
+  <meta name="description" content="TasteTango delivers food from India's finest restaurants and hotels to your doorstep. Order from 60+ curated kitchens across 8 cities.">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="inde.html" class="brand" aria-label="TasteTango home"><img src="logo.jpg" alt="TasteTango — Savor the Flavor" width="103" height="54"></a>
+      <nav class="main-nav" id="mainNav" aria-label="Primary">
+        <a href="inde.html" class="active" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+        <a href="have.html" class="btn btn-primary nav-cta-mobile"><i class="bi bi-bag-check" aria-hidden="true"></i> Order Now</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="checkout.html" class="cart-link" data-cart-link aria-label="Cart"><i class="bi bi-bag" aria-hidden="true"></i><span class="cart-count" data-cart-count hidden>0</span></a>
+        <a href="have.html" class="btn btn-primary btn-order">Order Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <button class="nav-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero (video) ============ -->
+    <section class="hero" aria-label="Welcome">
+      <div class="hero-media" aria-hidden="true">
+        <video data-hero-video src="sd.mp4" poster="food.jpeg" autoplay muted loop playsinline preload="auto"></video>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Premium food delivery</span>
+          <h1 class="display">Savor the flavor, <em>delivered</em> to your door.</h1>
+          <p>From iconic five-star kitchens to the city's best-loved street food, TasteTango brings India's finest restaurants to you — fresh, fast and beautifully packed.</p>
+          <div class="hero-actions">
+            <a href="have.html" class="btn btn-primary btn-lg"><i class="bi bi-bag-check" aria-hidden="true"></i> Order Now</a>
+            <a href="portfolio.html" class="btn btn-ghost-light btn-lg">Explore Portfolio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <button class="hero-ctrl" type="button" data-video-toggle aria-label="Pause background video"><i class="bi bi-pause-fill" aria-hidden="true"></i></button>
+        <button class="hero-ctrl" type="button" data-video-mute aria-label="Unmute video"><i class="bi bi-volume-mute-fill" aria-hidden="true"></i></button>
+      </div>
+      <a href="#craving" class="hero-scroll" aria-label="Scroll to content"><span>Scroll</span><i class="bi bi-chevron-double-down" aria-hidden="true"></i></a>
+    </section>
+
+    <!-- ============ Stats ============ -->
+    <div class="stats-band">
+      <div class="container">
+        <div class="stats reveal">
+          <div class="stat"><div class="stat-value"><span data-stat="cities">8</span></div><div class="stat-label">Cities served</div></div>
+          <div class="stat"><div class="stat-value"><span data-stat="restaurants">62</span><span class="unit">+</span></div><div class="stat-label">Partner kitchens</div></div>
+          <div class="stat"><div class="stat-value"><span data-stat="avgEta">34</span><span class="unit"> min</span></div><div class="stat-label">Average delivery</div></div>
+          <div class="stat"><div class="stat-value"><span data-stat="avgRating">4.5</span><span class="unit">★</span></div><div class="stat-label">Average rating</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Meal time (one click → order page) ============ -->
+    <section class="section" id="craving">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-head left">
+            <span class="eyebrow">Order in one click</span>
+            <h2 class="h2 display">What are you craving today?</h2>
+            <p class="lead mb-0">Pick a meal and you're straight on the order page — choose your city, your restaurant, and you're done.</p>
+          </div>
+          <a href="have.html" class="link-arrow">See all offers <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="meal-grid">
+          <a class="meal-card reveal" href="have.html?meal=breakfast">
+            <img src="ab2%20%281%29.png" alt="Maida-free breakfast — same taste, better ingredients" loading="lazy" width="850" height="504">
+            <div class="meal-meta"><span class="meal-title"><i class="bi bi-sunrise" aria-hidden="true"></i>Breakfast</span><span class="meal-go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></div>
+          </a>
+          <a class="meal-card reveal d1" href="have.html?meal=lunch">
+            <img src="ab2%20%283%29.png" alt="Full menu at ₹99 from FreshMenu" loading="lazy" width="850" height="504">
+            <div class="meal-meta"><span class="meal-title"><i class="bi bi-sun" aria-hidden="true"></i>Lunch</span><span class="meal-go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></div>
+          </a>
+          <a class="meal-card reveal d2" href="have.html?meal=dinner">
+            <img src="ab2%20%282%29.png" alt="Up to 40% off on McDonald's" loading="lazy" width="850" height="504">
+            <div class="meal-meta"><span class="meal-title"><i class="bi bi-moon-stars" aria-hidden="true"></i>Dinner</span><span class="meal-go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></div>
+          </a>
+          <a class="meal-card reveal d3" href="have.html?meal=specials">
+            <img src="ab2%20%284%29.png" alt="50% off and free delivery on your first order" loading="lazy" width="850" height="504">
+            <div class="meal-meta"><span class="meal-title"><i class="bi bi-stars" aria-hidden="true"></i>Chef's Specials</span><span class="meal-go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Taste the convenience ============ -->
+    <section class="section bg-warm">
+      <div class="container split">
+        <div class="media-frame reveal">
+          <img src="food.jpeg" alt="A table full of freshly prepared dishes" loading="lazy" width="626" height="418">
+          <div class="media-badge">
+            <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+            <div><strong>Hot &amp; fresh</strong><span>Sealed and delivered fast</span></div>
+          </div>
+        </div>
+        <div class="reveal d1">
+          <span class="eyebrow">Taste the convenience</span>
+          <h2 class="h2 display">We're here to help you live life the TasteTango way.</h2>
+          <p class="lead">Spend more time doing what you love — we'll take care of tasty meals, fresh flavours and new cuisines to discover.</p>
+          <ul class="check-list">
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Curated kitchens</strong> — from five-star hotels to legendary local favourites.</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Transparent pricing</strong> — every fee shown upfront, free delivery above ₹499.</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Safe, contact-free delivery</strong> — tamper-proof packaging on every order.</span></li>
+          </ul>
+          <a href="about.html" class="btn btn-dark">Learn more about us <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ How it works ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow center">How it works</span>
+          <h2 class="h2 display">Great food in three simple steps</h2>
+          <p class="lead">No endless menus, no hidden charges. Just pick, order and enjoy.</p>
+        </div>
+        <div class="grid grid-3 steps">
+          <div class="card step reveal">
+            <span class="step-num" aria-hidden="true">01</span>
+            <div class="icon-badge"><i class="bi bi-geo-alt" aria-hidden="true"></i></div>
+            <h3>Choose your city</h3>
+            <p>Select from eight cities and instantly see the best restaurants that deliver to you.</p>
+          </div>
+          <div class="card step reveal d1">
+            <span class="step-num" aria-hidden="true">02</span>
+            <div class="icon-badge"><i class="bi bi-card-checklist" aria-hidden="true"></i></div>
+            <h3>Pick your dishes</h3>
+            <p>Browse menus, add your favourites to the cart and check out in under a minute.</p>
+          </div>
+          <div class="card step reveal d2">
+            <span class="step-num" aria-hidden="true">03</span>
+            <div class="icon-badge"><i class="bi bi-scooter" aria-hidden="true"></i></div>
+            <h3>Fast, safe delivery</h3>
+            <p>Track your order as our delivery partners bring it hot and fresh to your door.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Features ============ -->
+    <section class="section bg-soft">
+      <div class="container">
+        <div class="feature-row">
+          <div class="feature-img reveal"><img src="00618965-cbd0-4797-bc06-c5c31ccfbbc5.webp" alt="Glazed roast chicken drumsticks" loading="lazy" width="324" height="324"></div>
+          <div class="reveal d1">
+            <span class="eyebrow">Delivered to your doorstep</span>
+            <h3>Delicious dining, delivered</h3>
+            <p class="sub">The world's finest flavours, right at your door.</p>
+            <p>Whether you're craving a comforting classic, an exotic adventure or a guilt-free healthy option, we have it all. Explore a diverse array of restaurants and cuisines without leaving the comfort of your home — from piping hot pizzas and sizzling stir-fries to delectable desserts and nourishing salads.</p>
+          </div>
+        </div>
+        <div class="feature-row reverse">
+          <div class="feature-img reveal"><img src="99292bda-160a-4b26-b64d-163f8329fb5d.webp" alt="Freshly made wraps" loading="lazy" width="324" height="324"></div>
+          <div class="reveal d1">
+            <span class="eyebrow">Culinary artistry</span>
+            <h3>Savor every bite</h3>
+            <p class="sub">Crafting culinary masterpieces for your pleasure.</p>
+            <p>Behind every order is a team of passionate chefs who blend tradition with innovation. Our partner menus are a curated collection inspired by the rich tapestry of global flavours — from the sizzle of a perfectly seared steak to the delicate balance of a vegetarian curry, each dish tells a story of passion, precision and perfection.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-img reveal"><img src="1c07c1ba-5ba2-4121-9801-1adf369d0efa.webp" alt="Chocolate celebration cake" loading="lazy" width="324" height="324"></div>
+          <div class="reveal d1">
+            <span class="eyebrow">Our commitment</span>
+            <h3>Quality in every bite</h3>
+            <p class="sub">Elevating your dining experience, one ingredient at a time.</p>
+            <p>We partner with kitchens that share our passion for excellence — fresh, high-quality ingredients, skilled chefs and careful preparation at every step. From selecting ingredients to the final delivery of your meal, our dedication to quality is at the heart of everything we do.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Restaurants in your pocket ============ -->
+    <section class="section">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">Restaurants in your pocket</span>
+          <h2 class="h2 display">Delicious food at your fingertips.</h2>
+          <p class="lead">Try us out! From breakfast to late-night cravings, your favourite restaurants are just a few taps away — with live order updates from kitchen to doorstep.</p>
+          <ul class="check-list">
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Live order tracking and delivery updates</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>UPI, cards and cash on delivery</span></li>
+            <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Exclusive member-only offers</span></li>
+          </ul>
+          <div class="flex gap-2 wrap">
+            <a href="have.html" class="btn btn-primary btn-lg">Start Ordering <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a href="contact.html" class="btn btn-outline btn-lg">Talk to us</a>
+          </div>
+        </div>
+        <div class="media-frame reveal d1">
+          <img src="food-delivery-boy-driving-scooter-with-box-with-food-wearing-mask.jpg" alt="TasteTango delivery partner on a scooter" loading="lazy">
+          <div class="media-badge">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+            <div><strong>Contact-free delivery</strong><span>Safety first, always</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Cities ============ -->
+    <section class="section bg-soft">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-head left">
+            <span class="eyebrow">Popular locations</span>
+            <h2 class="h2 display">Now delivering across India</h2>
+          </div>
+          <a href="have.html#cities" class="link-arrow">View all cities <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="city-grid">
+          <a class="city-card reveal" href="restaurants.html?city=bengaluru"><img src="bang%20%288%29.jpeg" alt="" loading="lazy"><div class="city-body"><h3>Bengaluru</h3><div class="city-meta"><span data-city-count="bengaluru">12 restaurants</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div></div></a>
+          <a class="city-card reveal d1" href="restaurants.html?city=chennai"><img src="chenf.jpeg" alt="" loading="lazy"><div class="city-body"><h3>Chennai</h3><div class="city-meta"><span data-city-count="chennai">12 restaurants</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div></div></a>
+          <a class="city-card reveal d2" href="restaurants.html?city=agra"><img src="agra%20%286%29.jpeg" alt="" loading="lazy"><div class="city-body"><h3>Agra</h3><div class="city-meta"><span data-city-count="agra">11 restaurants</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div></div></a>
+          <a class="city-card reveal d3" href="restaurants.html?city=mumbai"><img src="bang%20%289%29.jpeg" alt="" loading="lazy"><div class="city-body"><h3>Mumbai</h3><div class="city-meta"><span data-city-count="mumbai">6 restaurants</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div></div></a>
+          <a class="city-card reveal" href="restaurants.html?city=kolkata"><img src="agra1%20%283%29.webp" alt="" loading="lazy"><div class="city-body"><h3>Kolkata</h3><div class="city-meta"><span data-city-count="kolkata">7 restaurants</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div></div></a>
+          <a class="city-card reveal d1" href="restaurants.html?city=pune"><img src="agra%20%288%29.jpeg" alt="" loading="lazy"><div class="city-body"><h3>Pune</h3><div class="city-meta"><span data-city-count="pune">6 restaurants</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div></div></a>
+          <a class="city-card reveal d2" href="restaurants.html?city=vellore"><img src="chennai%20%282%29.jpeg" alt="" loading="lazy"><div class="city-body"><h3>Vellore</h3><div class="city-meta"><span data-city-count="vellore">4 restaurants</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div></div></a>
+          <a class="city-card reveal d3" href="restaurants.html?city=salem"><img src="chennid.jpeg" alt="" loading="lazy"><div class="city-body"><h3>Salem</h3><div class="city-meta"><span data-city-count="salem">4 restaurants</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div></div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Hungry? Your next favourite meal is minutes away.</h2>
+            <p>Order from India's finest kitchens with transparent pricing and fast, reliable delivery.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="have.html" class="btn btn-primary btn-lg">Order Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a href="contact.html?topic=partnership" class="btn btn-ghost-light btn-lg">Partner With Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="footer-news">
+      <div class="container">
+        <div>
+          <h3>Get the best of TasteTango</h3>
+          <p>Exclusive offers, new restaurant launches and chef specials — straight to your inbox.</p>
+        </div>
+        <form class="news-form" data-newsletter novalidate>
+          <label for="newsEmail" class="sr-only">Email address</label>
+          <input id="newsEmail" type="email" placeholder="Enter your email" required autocomplete="email">
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-main">
+      <div class="footer-about">
+        <img src="logo.jpg" alt="TasteTango" class="footer-logo" width="122" height="64" loading="lazy">
+        <p>TasteTango connects India's finest kitchens with your doorstep — curated restaurants, transparent pricing and reliably fast delivery.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+          <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html?topic=partnership">Partner With Us</a></li>
+          <li><a href="contact.html?topic=careers">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Order</h4>
+        <ul>
+          <li><a href="have.html">Order Food</a></li>
+          <li><a href="restaurants.html?city=bengaluru">Bengaluru</a></li>
+          <li><a href="restaurants.html?city=chennai">Chennai</a></li>
+          <li><a href="restaurants.html?city=mumbai">Mumbai</a></li>
+          <li><a href="have.html#cities">All Cities</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <ul class="footer-contact">
+          <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Headquartered in Bengaluru, Karnataka, India</span></li>
+          <li><i class="bi bi-envelope" aria-hidden="true"></i><a href="mailto:hello@tastetango.com">hello@tastetango.com</a></li>
+          <li><i class="bi bi-clock" aria-hidden="true"></i><span>Support: 8 AM – 11 PM, all days</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; <span data-year>2026</span> TasteTango. All rights reserved.</p>
+        <p>Savor the Flavor · Made in India</p>
+      </div>
+    </div>
+  </footer>
+  <button class="to-top" type="button" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
